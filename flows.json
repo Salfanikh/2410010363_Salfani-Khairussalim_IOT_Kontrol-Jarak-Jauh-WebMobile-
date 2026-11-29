@@ -1,0 +1,205 @@
+[
+    {
+        "id": "89ab194d26054c00",
+        "type": "tab",
+        "label": "Proyek Mini - Relay & Suhu",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "0a4233fc26e1b33c",
+        "type": "mqtt in",
+        "z": "89ab194d26054c00",
+        "name": "Suhu DHT22",
+        "topic": "iot/2410010363/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker_local",
+        "inputs": 0,
+        "x": 170,
+        "y": 100,
+        "wires": [
+            [
+                "d79240f37c33eece"
+            ]
+        ]
+    },
+    {
+        "id": "d79240f37c33eece",
+        "type": "function",
+        "z": "89ab194d26054c00",
+        "name": "Parse Float",
+        "func": "msg.payload = parseFloat(msg.payload);\nreturn msg;",
+        "outputs": 1,
+        "x": 380,
+        "y": 100,
+        "wires": [
+            [
+                "d4d29bd63dcefe18"
+            ]
+        ]
+    },
+    {
+        "id": "d4d29bd63dcefe18",
+        "type": "ui_gauge",
+        "z": "89ab194d26054c00",
+        "name": "Gauge Suhu",
+        "group": "0fdf2cc7fc933884",
+        "order": 1,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Suhu (°C)",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "x": 580,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "a8978e081c395347",
+        "type": "ui_switch",
+        "z": "89ab194d26054c00",
+        "name": "Switch Relay",
+        "label": "Kontrol Relay (GPIO 26)",
+        "tooltip": "Klik untuk ON/OFF",
+        "group": "e33b6b78eb9f2a18",
+        "order": 1,
+        "width": "6",
+        "height": "2",
+        "passthru": false,
+        "decouple": "false",
+        "topic": "iot/2410010363/aktuator/relay",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "x": 170,
+        "y": 200,
+        "wires": [
+            [
+                "bf2db683f7c4a469"
+            ]
+        ]
+    },
+    {
+        "id": "bf2db683f7c4a469",
+        "type": "mqtt out",
+        "z": "89ab194d26054c00",
+        "name": "Perintah Relay",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "broker": "mqtt_broker_local",
+        "x": 400,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "0a75425af522a172",
+        "type": "ui_slider",
+        "z": "89ab194d26054c00",
+        "name": "Slider PWM",
+        "label": "Kecerahan LED PWM (GPIO 2)",
+        "tooltip": "Geser nilai 0 - 255",
+        "group": "e33b6b78eb9f2a18",
+        "order": 2,
+        "width": "6",
+        "height": "2",
+        "passthru": true,
+        "outs": "all",
+        "topic": "iot/2410010363/aktuator/pwm",
+        "topicType": "str",
+        "min": 0,
+        "max": 255,
+        "step": 1,
+        "x": 170,
+        "y": 280,
+        "wires": [
+            [
+                "c5cd19debc49b80d"
+            ]
+        ]
+    },
+    {
+        "id": "c5cd19debc49b80d",
+        "type": "mqtt out",
+        "z": "89ab194d26054c00",
+        "name": "Perintah PWM",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "broker": "mqtt_broker_local",
+        "x": 400,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "mqtt_broker_local",
+        "type": "mqtt-broker",
+        "name": "Mosquitto Lokal",
+        "broker": "localhost",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "0fdf2cc7fc933884",
+        "type": "ui_group",
+        "z": "89ab194d26054c00",
+        "name": "Monitoring Suhu",
+        "tab": "ca1be0a07524f34a",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "e33b6b78eb9f2a18",
+        "type": "ui_group",
+        "z": "89ab194d26054c00",
+        "name": "Kontrol Aktuator",
+        "tab": "ca1be0a07524f34a",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "ca1be0a07524f34a",
+        "type": "ui_tab",
+        "z": "89ab194d26054c00",
+        "name": "IoT Dashboard",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "60822e2de9a95b2a",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
